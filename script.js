@@ -1,19 +1,22 @@
 function getComputerChoice () {
-    return Math.floor(Math.random() * 3) + 1;
+    let choice = Math.floor(Math.random() * 3) + 1;
+    if (choice === 1) {
+        choice = "rock";
+    } else if (choice === 2) {
+        choice = "paper";
+    } else if (choice === 3) {
+        choice = "scissors"
+    }
+    return choice;
 }
+
+console.log(getComputerChoice());
+
 
 
 function getHumanChoice () {
-    const choice = prompt("Type rock, paper, or scissor: ").toLowerCase();
-    let humanMove = 0;
-    if (choice == "rock") {
-        humanMove = 1;
-    } else if (choice == "paper") {
-        humanMove = 2;
-    } else if (choice == "scissor" || choice == "scissors") {
-        humanMove = 3
-    } 
-    return humanMove
+    const choice = prompt("Type rock, paper, or scissors: ").toLowerCase();
+    return choice
 }
 
 
@@ -24,25 +27,33 @@ function playRound(getComputerChoice, getHumanChoice) {
     const bot = getComputerChoice();
     const human = getHumanChoice();
 
-    const rock = 1;
-    const paper = 2;
-    const scissor = 3;
-
     if (bot === human) {
         alert("Tie!!");
         
     } else if (
-    (human === rock && bot === scissor) ||
-    (human === paper && bot === rock) ||
-    (human === scissor && bot === paper)
+        human === "paper" && bot === "rock" ||
+        human === "rock" && bot === "scissors" ||
+        human === "scissors" && bot === "paper"
     ) {
-        alert("You Win!!")
+        alert(`You Win!! ${human} beat ${bot}`)
         humanScore++
     }
     else {
-        alert(`Computer Wins: `);
+        alert(`Computer Wins: ${bot} beat ${human}`);
         computerScore++
     }
 }
+playRound(getComputerChoice, getHumanChoice)
+alert(`Computer: ${computerScore}  You: ${humanScore}`);
 
-console.log(playRound(getComputerChoice, getHumanChoice))
+playRound(getComputerChoice, getHumanChoice)
+alert(`Computer: ${computerScore}  You: ${humanScore}`);
+
+playRound(getComputerChoice, getHumanChoice)
+alert(`Computer: ${computerScore}  You: ${humanScore}`);
+
+playRound(getComputerChoice, getHumanChoice)
+alert(`Computer: ${computerScore}  You: ${humanScore}`);
+
+playRound(getComputerChoice, getHumanChoice)
+alert(`Computer: ${computerScore}  You: ${humanScore}`);
