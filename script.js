@@ -14,46 +14,64 @@ console.log(getComputerChoice());
 
 
 
-function getHumanChoice () {
-    const choice = prompt("Type rock, paper, or scissors: ").toLowerCase();
-    return choice
-}
-
-
 let humanScore = 0;
 let computerScore = 0;
 
-function playRound(getComputerChoice, getHumanChoice) {
+function playRound(human) {
     const bot = getComputerChoice();
-    const human = getHumanChoice();
 
     if (bot === human) {
-        alert("Tie!!");
+        console.log("Tie!!");
         
     } else if (
         human === "paper" && bot === "rock" ||
         human === "rock" && bot === "scissors" ||
         human === "scissors" && bot === "paper"
     ) {
-        alert(`You Win!! ${human} beat ${bot}`)
+        console.log(`You Win!! ${human} beat ${bot}`);
         humanScore++
     }
     else {
-        alert(`Computer Wins: ${bot} beat ${human}`);
+        console.log(`Computer Wins: ${bot} beat ${human}`);
         computerScore++
     }
+    updateScore()
+    winner()
 }
-playRound(getComputerChoice, getHumanChoice)
-alert(`Computer: ${computerScore}  You: ${humanScore}`);
 
-playRound(getComputerChoice, getHumanChoice)
-alert(`Computer: ${computerScore}  You: ${humanScore}`);
+const rock = document.querySelector(".rock-btn")
 
-playRound(getComputerChoice, getHumanChoice)
-alert(`Computer: ${computerScore}  You: ${humanScore}`);
+rock.addEventListener("click", () => {
+    playRound("rock")
+    console.log(rock);
+});
 
-playRound(getComputerChoice, getHumanChoice)
-alert(`Computer: ${computerScore}  You: ${humanScore}`);
+const paper = document.querySelector(".paper-btn");
+paper.addEventListener("click", () => {
+    playRound("paper")
+});
 
-playRound(getComputerChoice, getHumanChoice)
-alert(`Computer: ${computerScore}  You: ${humanScore}`);
+const scissors = document.querySelector(".scissors-btn");
+scissors.addEventListener("click", () => {
+    playRound("scissors")
+})
+
+const body = document.querySelector("body")
+
+const scores = document.createElement("div");
+scores.classList.add("scores");
+
+function updateScore () {
+    scores.textContent = `Player: ${humanScore} Bot: ${computerScore}`;
+};
+updateScore();
+
+function winner() {
+    if (humanScore === 5) {
+        alert(`Player Wins!!`)
+    }else if (computerScore === 5) {
+        alert(`You Lose Bot Wins.`)
+    }
+}
+
+body.appendChild(scores);
